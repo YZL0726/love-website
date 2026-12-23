@@ -8,7 +8,9 @@
   <link rel="icon" href="images/heart.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="diary.css">
   <script defer src="config.js"></script>
+  <script defer src="experience.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -18,10 +20,38 @@
     <symbol id="gift" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="4" rx="1"/><path d="M4 12v9h16v-9M12 8v13M12 8C6 8 4 6 6 3s5 1 6 5c6 0 8-2 6-5s-5 1-6 5Z"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="stars" viewBox="0 0 24 24"><path d="M10 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Zm9-2v6m-3-3h6m-3 12v5m-2.5-2.5h5"/></symbol>
+    <symbol id="burst" viewBox="0 0 24 24"><path d="M5 21Q6 12 13 8M3 16Q7 10 14 12M13 3V1m5 6h4m-5-3 2-2m-2 8 3 3M9 4 7 2M3 6v4M1 8h4m12 8v6m-3-3h6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
     <symbol id="sprig" viewBox="0 0 68 32">
       <path d="M2 26Q26 13 63 20M25 18Q18 5 7 9Q12 17 25 18M42 17Q38 6 28 4Q30 13 42 17M33 18Q25 28 15 28Q21 20 33 18M53 19Q49 28 39 29Q43 21 53 19" stroke-width="1.3" fill="currentColor"/>
     </symbol>
   </svg>
+  <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="invitation" hidden>
+    <div class="magic" aria-hidden="true"></div>
+    <button id="skip"><span></span><svg><use href="#arrow"/></svg></button>
+    <div id="invitation">
+      <div class="hand ornament"><svg><use href="#sprig"/></svg><span></span><svg><use href="#sprig"/></svg></div>
+      <h2 id="inviteTitle"></h2>
+      <button id="invite">
+        <span class="mail" aria-hidden="true">
+          <span class="liner"></span><span class="card"></span>
+          <span class="pocket"></span><span class="flap"></span>
+        </span>
+        <span class="prompt"></span>
+      </button>
+      <div class="couple"></div>
+    </div>
+    <div id="unlock" hidden>
+      <svg class="lockHeart" aria-hidden="true"><use href="#heart"/></svg>
+      <h2 id="unlockTitle"></h2>
+      <p id="hint"></p>
+      <div id="code" aria-live="polite"><span></span><span></span><span></span><span></span></div>
+      <p id="mistake" role="status"></p>
+      <div id="keys" aria-label="纪念日数字键盘"></div>
+    </div>
+  </div>
   <header>
     <div class="bar">
       <a class="brand" href="#home">
@@ -30,10 +60,24 @@
       </a>
       <nav id="nav" aria-label="主导航"></nav>
       <div class="tools">
-        <button id="music" aria-label="播放音乐" aria-pressed="false">
+        <button id="effects" aria-label="动态效果" aria-expanded="false" aria-controls="motion"><svg><use href="#stars"/></svg></button>
+        <div id="motion" class="popover" hidden>
+          <label>背景特效<input type="checkbox" id="petals"></label>
+          <label>减少动态效果<input type="checkbox" id="reduce"></label>
+        </div>
+        <button id="music" aria-label="音乐播放器" aria-expanded="false" aria-controls="player">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.4"/><ellipse cx="17" cy="16" rx="3" ry="2.4"/></svg>
           <span class="equalizer"><i></i><i></i><i></i><i></i><i></i></span>
         </button>
+        <div id="player" class="popover" hidden>
+          <strong id="song"></strong><span role="status" id="playing"></span>
+          <div class="controls">
+            <button id="back" aria-label="上一首"><svg><use href="#arrow"/></svg></button>
+            <button id="listen" aria-label="播放"><svg><use href="#play"/></svg></button>
+            <button id="forward" aria-label="下一首"><svg><use href="#arrow"/></svg></button>
+          </div>
+          <label>音量<input id="volume" type="range" min="0" max="100"><output for="volume"></output></label>
+        </div>
         <button id="menu" aria-label="切换导航" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
       </div>
     </div>
@@ -50,10 +94,13 @@
         <div class="timer" role="timer" aria-label="恋爱计时器">
           <div><b>0</b>天</div><div><b>00</b>时</div><div><b>00</b>分</div><div><b>00</b>秒</div>
         </div>
+        <div class="actions">
         <a class="primary" href="#story">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
           <span id="explore"></span><svg class="next"><use href="#arrow"/></svg>
         </a>
+        <button id="fire"><svg><use href="#burst"/></svg><span></span></button>
+        </div>
       </div>
       <a class="down" href="#album" aria-label="向下查看相册"><svg><use href="#arrow"/></svg></a>
     </section>
@@ -63,7 +110,7 @@
         <div id="strip"></div>
         <button class="circle next" aria-label="下一组照片"><svg><use href="#arrow"/></svg></button>
       </div>
-      <div class="dots"></div>
+      <div class="slideNav"><div class="dots"></div><button id="auto"></button></div>
     </section>
     <section id="story" class="chapter"><div class="timeline"></div></section>
     <section id="dates" class="chapter"><div class="dates"></div></section>
@@ -72,6 +119,7 @@
         <span class="seal"><svg><use href="#heart"/></svg></span>
         <span id="open"></span>
       </button>
+      <button id="full" hidden></button>
       <article id="paper" hidden></article>
     </section>
   </main>
@@ -79,9 +127,13 @@
   <dialog aria-label="相册大图">
     <button class="circle exit" aria-label="关闭"><svg><use href="#x"/></svg></button>
     <button class="circle prev" aria-label="上一张"><svg><use href="#arrow"/></svg></button>
-    <figure><img alt=""><figcaption></figcaption></figure>
+    <figure><img alt=""><figcaption></figcaption><p id="caption"></p></figure>
     <button class="circle next" aria-label="下一张"><svg><use href="#arrow"/></svg></button>
   </dialog>
+  <div id="sky" hidden>
+    <canvas aria-hidden="true"></canvas>
+    <button id="stopShow">结束烟花 <svg><use href="#x"/></svg></button>
+  </div>
   <noscript>请在浏览器中允许 JavaScript 后刷新页面。</noscript>
 </body>
 </html>

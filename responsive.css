@@ -72,8 +72,8 @@
   dialog .circle{width:38px;height:38px}
   dialog .exit{right:0;top:-48px}
   dialog .next,dialog .prev{top:auto;bottom:-45px;transform:none}
-  dialog .next{right:26%}
-  dialog .prev{left:26%}
+  dialog .circle.next{right:26%}
+  dialog .circle.prev{left:26%}
   figure img{max-height:64dvh}
   figcaption{font-size:14px}
   .timeline{max-width:450px}

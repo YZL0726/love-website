@@ -1,13 +1,43 @@
-// 用记事本打开。只改引号里的内容，保留英文引号、逗号和括号。
+// 心动日记 2.0 高级定制版。右键用记事本打开，保留英文引号、逗号和括号。
 window.LOVE = {
   // 1. 基本信息。左边是写信人，右边是收信人。
   names: ["林屿", "沈念"],
   siteName: "心动日记",
+  pageTitle: "{1} & {2} · 心动日记 2.0 高级定制版",
   start: "2023-05-20 18:30:00",  // 北京时间，24 小时制
   cover: "images/cover.jpg",
   headline: "Our Love Story",
   quote: "人海漫漫，遇见你是我最美的幸运。",
   ending: "故事还很长，我们慢慢写。",
+
+  // 功能开关。true 表示开启，false 表示关闭（不带引号）。
+  features: {
+    intro: true, unlock: true, fireworks: true, typing: true,
+    music: true, autoplay: true, effects: true, reducedMotion: false,
+    album: true, story: true, dates: true, letter: true,
+  },
+  // 仅用于仪式感，不能保护隐私。密码为四位数字，保留引号和开头的 0。
+  password: "0520",
+  welcome: {
+    background: "images/blossom.jpg", envelope: "images/seal.jpg",
+    heading: "有一封属于你的信", subtitle: "For You", prompt: "轻触蜡封，开启我们的故事",
+    unlockTitle: "还记得那一天吗？", hint: "输入我们在一起的月和日", error: "再想想，那天是几月几号呢？",
+  },
+  theme: {
+    ink: "#55373a", rose: "#b84e67", light: "#ed98a8", cream: "#fffbf6",
+    blush: "#ffe8e9", champagne: "#fbefde", gold: "#aa7340",
+  },
+  slideSeconds: 5,       // 相册每张停留的秒数
+  typingMs: 85,          // 每个字的间隔，越小越快
+  // 内置三首原创合成曲。如需替换，把有权使用的 MP3 放入项目，填入 file，例如 "music/01.mp3"。
+  music: {
+    volume: 35,          // 0 至 100
+    tracks: [
+      { title: "樱花来信", melody: "sakura", file: "" },
+      { title: "日落之前", melody: "sunset", file: "" },
+      { title: "晚安，月亮", melody: "moon", file: "" },
+    ],
+  },
 
   // 2. 相册。可以直接换掉 images 中同名照片，也可以复制一整行添加新照片。
   photos: [
@@ -53,6 +83,7 @@ window.LOVE = {
 
   // 6. 各栏目名称和按钮文字
   labels: {
+    fireworks: "送你一场烟花", showAll: "显示全部文字", skip: "跳过动画",
     home: "首页", album: "甜蜜相册", story: "恋爱故事", dates: "纪念日", letter: "专属情书",
     together: "我们已经在一起", explore: "翻开我们的故事", open: "拆开情书", close: "收起情书",
     albumEn: "Our Album", storyEn: "Our Journey", datesEn: "Special Days", letterEn: "Love Letter"

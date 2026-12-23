@@ -34,8 +34,8 @@ nav a.current:after{width:24px}
 .equalizer i:nth-child(2){height:11px;animation-delay:-.4s}
 .equalizer i:nth-child(3){height:16px;animation-delay:-.15s}
 .equalizer i:nth-child(4){height:10px;animation-delay:-.65s}
-#music[aria-pressed=true] i{animation-name:wave;animation-duration:.8s;animation-iteration-count:infinite;animation-direction:alternate}
-#music:hover,#music[aria-pressed=true],.circle:hover{background:#ffebed}
+#music.playing i{animation-name:wave;animation-duration:.8s;animation-iteration-count:infinite;animation-direction:alternate}
+#music:hover,#music.playing,.circle:hover{background:#ffebed}
 @keyframes wave{to{height:3px;transform:scaleY(1.7)}from{height:14px}}
 #menu{display:none}
 
